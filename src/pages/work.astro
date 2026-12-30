@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const artifacts = [
+  {
+    category: 'Competitive Intelligence',
+    title: 'Tier-1 Competitor Battlecard Framework',
+    summary: 'Sanitized structure showing how strengths, weaknesses, pricing signals, and objection-handling talk tracks are organized for rapid pursuit readiness.',
+    status: 'Framework Template',
+  },
+  {
+    category: 'Knowledge Governance',
+    title: 'Enterprise Taxonomy & Content Lifecycle Blueprint',
+    summary: 'High-level information architecture and quarterly refresh workflow designed to govern ~2,000 curated assets across SharePoint and Drupal.',
+    status: 'Architecture Summary',
+  },
+  {
+    category: 'Sales Enablement',
+    title: 'Win/Loss Analysis Review Cadence',
+    summary: 'End-to-end methodology for running ~60 quarterly win/loss reviews and feeding recurring themes back to portfolio leadership.',
+    status: 'Process Playbook',
+  },
+];
+---
+
+<BaseLayout title="Selected Artifacts | Pradeep Kumar">
+  <div class="eyebrow">Proof of Practice</div>
+  <h1>Selected Artifacts</h1>
+  <p class="hero-summary">
+    Sanitized frameworks, governance blueprints, and enablement playbooks illustrating how I structure programs at enterprise scale—without exposing confidential client data.
+  </p>
+
+  <div class="card-grid">
+    {artifacts.map((item) => (
+      <article class="content-card">
+        <div>
+          <div class="card-meta">{item.category} &middot; {item.status}</div>
+          <h3>{item.title}</h3>
+          <p class="card-desc">{item.summary}</p>
+        </div>
+        <span class="card-link" style="border-bottom-color: var(--border); color: var(--slate-500);">Add PDF / link when ready</span>
+      </article>
+    ))}
+  </div>
+</BaseLayout>

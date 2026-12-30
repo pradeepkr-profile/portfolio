@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = [
+  {
+    type: 'On-site Note',
+    date: 'Placeholder Draft',
+    title: 'Turning Win/Loss Data into Actionable Sales Battlecards',
+    summary: 'How to move beyond retrospective spreadsheets and build concise competitive battlecards that pursuit teams actually use under deadline pressure.',
+    href: '#',
+    cta: 'Replace with your blog link',
+  },
+  {
+    type: 'External Blog',
+    date: 'Placeholder Link',
+    title: 'Structuring Enterprise Knowledge for AI-Enabled Discovery',
+    summary: 'Why taxonomy, metadata hygiene, and retirement cycles determine whether AI search retrieves trusted answers or stale decks.',
+    href: '#',
+    cta: 'Replace with external URL',
+  },
+  {
+    type: 'External Blog',
+    date: 'Placeholder Link',
+    title: 'Aligning Analyst Insights with Live Deal Pursuits',
+    summary: 'Practical ways to embed Gartner and Forrester research into executive briefings and proposals without turning them into academic reports.',
+    href: '#',
+    cta: 'Replace with external URL',
+  },
+];
+---
+
+<BaseLayout title="Blogs & Insights | Pradeep Kumar">
+  <div class="eyebrow">Writing &amp; Perspectives</div>
+  <h1>Blogs</h1>
+  <p class="hero-summary">
+    A curated collection of my writing on Sales Enablement, competitive intelligence, and enterprise Knowledge Management—both published notes and links to external articles.
+  </p>
+
+  <div class="card-grid">
+    {posts.map((post) => (
+      <article class="content-card">
+        <div>
+          <div class="card-meta">{post.type} &middot; {post.date}</div>
+          <h3>{post.title}</h3>
+          <p class="card-desc">{post.summary}</p>
+        </div>
+        <a href={post.href} class="card-link">{post.cta} &rarr;</a>
+      </article>
+    ))}
+  </div>
+</BaseLayout>
